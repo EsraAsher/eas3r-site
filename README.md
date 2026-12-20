@@ -1,3 +1,1 @@
-# eas3r site
-
-A simple personal placeholder site, hosted with GitHub Pages. Edit `index.html` to make it your own.
+A personal developer portfolio hosted with GitHub Pages. Edit `index.html` to update the projects and content.
