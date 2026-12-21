@@ -3,55 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="eas3r's developer portfolio and projects.">
-  <title>eas3r — developer portfolio</title>
+  <meta name="description" content="eas3r builds things for the web. Explore projects and experiments.">
+  <title>eas3r</title>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101310; color: #eef2e9; scroll-behavior: smooth; }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: inherit; }
-    .wrap { width: min(1060px, calc(100% - 3rem)); margin: auto; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-bottom: 1px solid #30382e; }
-    .brand { font-weight: 750; font-size: 1.2rem; text-decoration: none; letter-spacing: -.05em; }
-    .dot, .accent { color: #c2f38b; }
-    nav { display: flex; gap: 1.5rem; font-size: .9rem; color: #c2cbbf; }
-    nav a { text-decoration: none; }
-    nav a:hover, .project a:hover { color: #c2f38b; }
-    .hero { padding: clamp(5rem, 12vw, 9rem) 0; max-width: 850px; }
-    .eyebrow { font-size: .75rem; color: #c2f38b; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 1.2rem 0 1.5rem; font-size: clamp(3.4rem, 9vw, 7rem); line-height: .98; letter-spacing: -.065em; }
-    .intro { color: #b3beb0; max-width: 560px; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; }
-    .button { display: inline-block; background: #c2f38b; color: #15210f; padding: .9rem 1.3rem; margin-top: 1.5rem; border-radius: 4px; text-decoration: none; font-weight: 700; }
-    section { padding: 4rem 0; border-top: 1px solid #30382e; }
-    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
-    h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.05em; }
-    .section-heading span { color: #9ba999; font-size: .85rem; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .project { background: #1a2019; border: 1px solid #303a2e; padding: 1.5rem; min-height: 215px; display: flex; flex-direction: column; }
-    .number { color: #a4b69c; font-size: .75rem; }
-    h3 { margin: 2rem 0 .6rem; font-size: 1.3rem; letter-spacing: -.03em; }
-    .project p { color: #aebaaa; line-height: 1.6; font-size: .95rem; margin: 0 0 1.5rem; }
-    .project a { margin-top: auto; font-size: .9rem; text-decoration: none; font-weight: 650; }
-    .about { max-width: 680px; color: #b3beb0; font-size: 1.1rem; line-height: 1.75; }
-    footer { border-top: 1px solid #30382e; padding: 2rem 0 3rem; color: #9aa798; display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .project { min-height: 180px; } .section-heading { display: block; } .section-heading span { display: block; margin-top: .5rem; } }
+    html { min-height: 100%; background: #050505; color: #e6e6e6; }
+    body { min-height: 100vh; margin: 0; font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: radial-gradient(ellipse 340px 350px at 50% 48%, #07100f 0%, transparent 100%); }
+    main { width: min(320px, calc(100% - 48px)); margin: 0 auto; padding: clamp(90px, 17vh, 145px) 0 80px; }
+    h1 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.04em; }
+    .subtitle { margin: 5px 0 0; color: #777; font-size: 14px; }
+    .projects { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 78px; }
+    a { color: #aaa; text-decoration: none; transition: color .2s ease; }
+    a:hover, a:focus-visible { color: #fff; }
+    a:focus-visible { outline: 1px solid #aaa; outline-offset: 5px; }
+    .projects a:first-child { color: #eee; font-weight: 700; }
+    footer { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 105px; font-size: 13px; }
+    footer a { color: #777; }
+    @media (max-width: 480px) { main { padding-top: 90px; } .projects { margin-top: 64px; } footer { margin-top: 80px; } }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header><a class="brand" href="#top">eas3r<span class="dot">.</span></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/EsraAsher">GitHub ↗</a></nav></header>
-    <main id="top">
-      <div class="hero"><span class="eyebrow">Developer portfolio / eas3r</span><h1>Making things<br><span class="accent">for the web.</span></h1><p class="intro">Hey, I'm eas3r. This is my corner of the web, where I share projects and experiments in software development.</p><a class="button" href="#projects">Explore my projects ↓</a></div>
-      <section id="projects"><div class="section-heading"><h2>Selected projects<span class="dot">.</span></h2><span>A few things from my GitHub</span></div>
-        <div class="grid">
-          <article class="project"><span class="number">01 / WEB DEVELOPMENT</span><h3>Harper website clone</h3><p>A website recreation built with Next.js.</p><a href="https://github.com/EsraAsher/harper-website-clone">View repository ↗</a></article>
-          <article class="project"><span class="number">02 / BACKEND</span><h3>Clipster backend</h3><p>A backend project exploring the server side of an application.</p><a href="https://github.com/EsraAsher/clipster-backend">View repository ↗</a></article>
-          <article class="project"><span class="number">03 / WEB PROJECT</span><h3>Fundamental rights quiz</h3><p>A quiz project focused on fundamental rights.</p><a href="https://github.com/EsraAsher/fundamental-rights-quiz">View repository ↗</a></article>
-        </div>
-      </section>
-      <section id="about"><span class="eyebrow">A little about this site</span><h2>Always exploring<span class="dot">.</span></h2><p class="about">I enjoy experimenting with websites, interfaces, and the code behind them. This portfolio brings together some of those projects. You can find more of my work and follow along on GitHub.</p><a class="button" href="https://github.com/EsraAsher">Visit my GitHub ↗</a></section>
-    </main>
-    <footer><span>eas3r / Developer portfolio</span><a href="https://github.com/EsraAsher">github.com/EsraAsher ↗</a></footer>
-  </div>
+  <main>
+    <header><h1>eas3r</h1><p class="subtitle">builds things</p></header>
+    <nav class="projects" aria-label="Projects">
+      <a href="https://pinlet.vercel.app/">pinlet</a>
+      <a href="https://github.com/EsraAsher/harper-website-clone">harper website clone</a>
+      <a href="https://github.com/EsraAsher/clipster-backend">clipster backend</a>
+      <a href="https://github.com/EsraAsher/fundamental-rights-quiz">fundamental rights quiz</a>
+      <a href="https://github.com/EsraAsher?tab=repositories">more projects</a>
+    </nav>
+    <footer aria-label="Contact and social links"><a href="https://github.com/EsraAsher">github</a><a href="mailto:raygotbiz@gmail.com">email</a></footer>
+  </main>
 </body>
 </html>
+
