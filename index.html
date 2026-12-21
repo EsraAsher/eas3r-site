@@ -16,7 +16,12 @@
     a { color: #aaa; text-decoration: none; transition: color .2s ease; }
     a:hover, a:focus-visible { color: #fff; }
     a:focus-visible { outline: 1px solid #aaa; outline-offset: 5px; }
-    .projects a:first-child { color: #eee; font-weight: 700; }
+    .projects ul { width: 100%; list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
+    .project-name { color: #c9c9c9; }
+    .project-featured .project-name { color: #eee; font-weight: 700; }
+    .project-status { color: #929292; font-size: 12px; white-space: nowrap; }
+    .project-detail { margin: 3px 0 0; color: #a1a1a1; font-size: 13px; line-height: 1.55; }
+    .projects .more { font-size: 13px; }
     footer { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 105px; font-size: 13px; }
     footer a { color: #777; }
     @media (max-width: 480px) { main { padding-top: 90px; } .projects { margin-top: 64px; } footer { margin-top: 80px; } }
@@ -26,13 +31,27 @@
 <body>
   <main>
     <header><h1>eas3r</h1><p class="subtitle">builds things</p></header>
-    <nav class="projects" aria-label="Projects">
-      <a href="https://pinlet.vercel.app/">pinlet</a>
-      <a href="https://github.com/EsraAsher/harper-website-clone">harper website clone</a>
-      <a href="https://github.com/EsraAsher/clipster-backend">clipster backend</a>
-      <a href="https://github.com/EsraAsher/fundamental-rights-quiz">fundamental rights quiz</a>
-      <a href="https://github.com/EsraAsher?tab=repositories">more projects</a>
-    </nav>
+    <section class="projects" aria-label="Projects">
+      <ul>
+        <li class="project-featured">
+          <a class="project-name" href="https://spinstat.me/">Pinstat</a>
+          <p class="project-detail">Custom short links for Pinterest pins, boards, and profiles.</p>
+        </li>
+        <li>
+          <span class="project-name">MailGigga</span> <span class="project-status">[redacted]</span>
+          <p class="project-detail">A temporary email project.</p>
+        </li>
+        <li>
+          <span class="project-name">Norki</span> <span class="project-status">[no public demo]</span>
+          <p class="project-detail">A personal AI companion with memory and reminders.</p>
+        </li>
+        <li>
+          <a class="project-name" href="https://accnox.store/">Accnox</a> <span class="project-status">[coming soon]</span>
+          <p class="project-detail">A preview of a gaming-account marketplace.</p>
+        </li>
+      </ul>
+      <a class="more" href="https://github.com/EsraAsher?tab=repositories">more projects</a>
+    </section>
     <footer aria-label="Contact and social links"><a href="https://github.com/EsraAsher">github</a><a href="mailto:raygotbiz@gmail.com">email</a></footer>
   </main>
 </body>
