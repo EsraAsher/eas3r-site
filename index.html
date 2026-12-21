@@ -11,7 +11,7 @@
     body { min-height: 100vh; margin: 0; font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: radial-gradient(ellipse 340px 350px at 50% 48%, #07100f 0%, transparent 100%); }
     main { width: min(320px, calc(100% - 48px)); margin: 0 auto; padding: clamp(90px, 17vh, 145px) 0 80px; }
     h1 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.04em; }
-    .subtitle { margin: 5px 0 0; color: #777; font-size: 14px; }
+    /* subtitle removed */
     .projects { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 78px; }
     a { color: #aaa; text-decoration: none; transition: color .2s ease; }
     a:hover, a:focus-visible { color: #fff; }
@@ -30,34 +30,39 @@
 </head>
 <body>
   <main>
-    <header><h1>eas3r</h1><p class="subtitle">builds things</p></header>
+    <header>
+      <h1>eas3r</h1>
+      <!-- subtitle removed per request -->
+    </header>
     <section class="projects" aria-label="Projects">
       <ul>
         <li class="project-featured">
-          <a class="project-name" href="https://spinstat.me/">Pinstat</a>
-          <p class="project-detail">Short links for Pinterest.</p>
+          <a class="project-name" href="https://pinstet.me/">Pinstet</a>
+          <p class="project-detail">cute</p>
         </li>
         <li>
-          <a class="project-name" href="https://www.mailgigga.fun/">MailGigga</a> <span class="project-status">[landing page]</span>
-          <p class="project-detail">Campus email alerts on WhatsApp.</p>
+          <a class="project-name" href="https://www.mailgigga.fun/">Mailgigga</a>
+          <p class="project-detail">wasted a month in this shi</p>
         </li>
         <li>
-          <span class="project-name">Norki</span> <span class="project-status">[redacted]</span>
-          <p class="project-detail">AI companion with memory.</p>
+          <span class="project-name">Norki</span>
+          <p class="project-detail">lost interest, stopped development</p>
         </li>
         <li>
-          <a class="project-name" href="https://accnox.store/">Accnox</a> <span class="project-status">[coming soon]</span>
-          <p class="project-detail">Gaming-account marketplace.</p>
+          <a class="project-name" href="https://accnox.store/">AccnoxGG</a>
+          <p class="project-detail">still building but kinda lost interest</p>
         </li>
         <li>
-          <a class="project-name" href="https://yourhut.buzz/">YourHut</a> <span class="project-status">[landing page]</span>
-          <p class="project-detail">Rent directly from owners.</p>
+          <a class="project-name" href="https://yourhut.buzz/">Yourhut</a>
+          <p class="project-detail">this gonna take another decade</p>
         </li>
       </ul>
       <a class="more" href="https://github.com/EsraAsher?tab=repositories">more projects</a>
     </section>
-    <footer aria-label="Contact and social links"><a href="https://github.com/EsraAsher">github</a><a href="mailto:raygotbiz@gmail.com">email</a></footer>
+    <footer aria-label="Contact and social links">
+      <a href="https://github.com/theo">github (i dont like to share sorry)</a>
+      <a href="mailto:raygotbiz@gmail.com">email</a>
+    </footer>
   </main>
 </body>
 </html>
-
