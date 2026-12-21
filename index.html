@@ -3,61 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="eas3r builds things for the web. Explore projects and experiments.">
+  <meta name="description" content="eas3r — trying to build things and hoping to finish one project.">
   <title>eas3r</title>
   <style>
     * { box-sizing: border-box; }
-    html { min-height: 100%; background: #050505; color: #e6e6e6; }
-    body { min-height: 100vh; margin: 0; font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: radial-gradient(ellipse 340px 350px at 50% 48%, #07100f 0%, transparent 100%); }
-    main { width: min(320px, calc(100% - 48px)); margin: 0 auto; padding: clamp(90px, 17vh, 145px) 0 80px; }
-    h1 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.04em; }
-    /* subtitle removed */
-    .projects { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 78px; }
-    a { color: #aaa; text-decoration: none; transition: color .2s ease; }
+    html { min-height: 100%; background: #fff; color: #171717; }
+    body { min-height: 100vh; margin: 0; font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    main { width: min(620px, calc(100% - 48px)); margin: 0 auto; padding: clamp(64px, 12vh, 110px) 0 80px; }
+    h1 { margin: 0; font-size: 24px; line-height: 1.3; }
+    .intro { margin: 8px 0 24px; }
+    .projects { margin: 0; }
+    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     a:hover, a:focus-visible { color: #fff; }
     a:focus-visible { outline: 1px solid #aaa; outline-offset: 5px; }
-    .projects ul { width: 100%; list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
-    .project-name { color: #c9c9c9; }
-    .project-featured .project-name { color: #eee; font-weight: 700; }
-    .project-status { color: #929292; font-size: 12px; white-space: nowrap; }
-    .project-detail { margin: 3px 0 0; color: #a1a1a1; font-size: 13px; line-height: 1.55; }
-    .projects .more { font-size: 13px; }
-    footer { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 105px; font-size: 13px; }
-    footer a { color: #777; }
-    @media (max-width: 480px) { main { padding-top: 90px; } .projects { margin-top: 64px; } footer { margin-top: 80px; } }
-    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+    .projects ul { padding-left: 24px; margin: 0; display: grid; gap: 12px; }
+    .project-detail { display: inline; margin: 0; }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>eas3r</h1>
-      <!-- subtitle removed per request -->
+      <p class="intro">trying to build things as a retard</p>
     </header>
     <section class="projects" aria-label="Projects">
       <ul>
         <li class="project-featured">
-          <a class="project-name" href="https://pinstet.me/">Pinstet</a>
-          <p class="project-detail">cute</p>
+          <a class="project-name" href="https://spinstat.me/">Pinstat</a>
+          <p class="project-detail"> (cute)</p>
         </li>
         <li>
           <a class="project-name" href="https://www.mailgigga.fun/">Mailgigga</a>
-          <p class="project-detail">wasted a month in this shi</p>
+          <p class="project-detail"> [wasted a month in this shi]</p>
         </li>
         <li>
           <span class="project-name">Norki</span>
-          <p class="project-detail">lost interest, stopped development</p>
+          <p class="project-detail"> [lost interest, stopped dev]</p>
         </li>
         <li>
-          <a class="project-name" href="https://accnox.store/">AccnoxGG</a>
-          <p class="project-detail">still building but kinda lost interest</p>
+          <a class="project-name" href="https://accnox.store/">Accnox</a>
+          <p class="project-detail"> [still building but kinda lost interest]</p>
         </li>
         <li>
-          <a class="project-name" href="https://yourhut.buzz/">Yourhut</a>
-          <p class="project-detail">this gonna take another decade</p>
+          <a class="project-name" href="https://yourhut.buzz/">YourHut</a>
+          <p class="project-detail"> [this gonna take another decade]</p>
         </li>
       </ul>
-      <a class="more" href="https://github.com/EsraAsher?tab=repositories">more projects</a>
+      <p>i hope i can finish one fking project</p>
     </section>
     <footer aria-label="Contact and social links">
       <a href="https://github.com/theo">github (i dont like to share sorry)</a>
