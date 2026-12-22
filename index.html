@@ -171,13 +171,18 @@
         switchAudio.currentTime = 0;
       }
     });
+    let spotifyLoaded = false;
+    let spotifyFetching = false;
     async function updateSpotify() {
+      if (spotifyFetching || document.hidden) return;
+      spotifyFetching = true;
       const playing = document.getElementById('spotify-playing');
       const top = document.getElementById('spotify-top');
       try {
         const response = await fetch('https://mini-oracle-vnc.tail3d7107.ts.net:8443/spotify');
         if (!response.ok) throw new Error('unavailable');
         const data = await response.json();
+        spotifyLoaded = true;
         const track = data.playing || data.last_played;
         document.getElementById('spotify-label').textContent = data.playing ? 'spotify / now playing' : 'spotify / last played';
         playing.textContent = track ? `${track.title} — ${track.artist}` : 'not listening right now';
@@ -186,12 +191,16 @@
         const url = track?.url || data.top_artist?.url;
         link.href = url && url.startsWith('https://open.spotify.com/') ? url : 'https://open.spotify.com/';
       } catch {
-        playing.textContent = 'spotify is taking a break';
-        top.textContent = '';
+        if (!spotifyLoaded) playing.textContent = 'spotify is taking a break';
+      } finally {
+        spotifyFetching = false;
       }
     }
     updateSpotify();
-    setInterval(updateSpotify, 60000);
+    setInterval(updateSpotify, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateSpotify();
+    });
     (async () => {
       const target = document.getElementById('visitor-count');
       try {
