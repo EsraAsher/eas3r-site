@@ -10,15 +10,38 @@
     * { box-sizing: border-box; }
     html { min-height: 100%; background: #fff; color: #171717; }
     body { min-height: 100vh; margin: 0; font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    main { width: min(620px, calc(100% - 48px)); margin: 0 auto; padding: clamp(32px, 7vh, 64px) 0 56px; }
+    main { width: min(400px, calc(100% - 48px)); margin: 0 auto; padding: clamp(52px, 10vh, 88px) 0 56px; }
     h1 { margin: 0; font-size: 24px; line-height: 1.3; }
-    .intro { margin: 4px 0 12px; }
+    .intro { margin: 4px 0 28px; color:#777; }
+    .spotify { margin:0 0 48px; color:#16833d; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+    .spotify p { margin:0; }
+    .spotify-label { font-size:12px; font-weight:600; letter-spacing:.02em; }
+    .spotify a, .spotify a:hover, .spotify a:focus-visible { color:#16833d; }
+    .spotify a:focus-visible { outline:2px solid #16833d; }
     .projects { margin: 0; }
-    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-    a:hover, a:focus-visible { color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { color: #555; }
     a:focus-visible { outline: 1px solid #aaa; outline-offset: 5px; }
-    .projects ul { padding-left: 24px; margin: 0; display: grid; gap: 12px; }
+    .projects ul { list-style:none; padding:0; margin:0; display:grid; gap:20px; }
+    .project-name { font-weight:600; }
     .project-detail { display: inline; margin: 0; }
+    .more-projects { color:#888; text-decoration:underline; text-underline-offset:3px; }
+    .graveyard { margin:28px 0; color:#777; font-size:14px; }
+    .graveyard summary { cursor:pointer; width:fit-content; }
+    .graveyard ul { margin:16px 0 0; gap:14px; }
+    .graveyard .project-name { color:#171717; }
+    .visitor-count { color:#777; font-size:13px; margin:32px 0 0; }
+    .activity { margin:64px 0 48px; border-top:1px solid #e8e8e8; padding-top:28px; }
+    .activity-heading { margin:0 0 18px; color:#777; font-size:13px; font-weight:400; }
+    .activity-cards { display:grid; gap:12px; }
+    .activity-card { border:1px solid #e9e9e9; border-radius:8px; padding:16px; overflow-wrap:anywhere; }
+    .activity-label { display:block; margin-bottom:8px; color:#777; font-size:12px; }
+    .activity-card p { margin:0; font-size:14px; }
+    .activity-card p + p { margin-top:6px; }
+    .activity-muted { color:#777; }
+    .activity-card a { text-decoration:underline; text-underline-offset:3px; }
+    footer { display:flex; gap:20px; }
+  
     /* From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/empty-snail-69
        MIT License, Copyright (c) Nawsome */
     .uiverse-switch { display:block; background:#000; width:75px; height:97.5px; margin:48px auto 0; box-shadow:0 0 10px 2px rgba(0,0,0,.2),0 0 1px 2px #000,inset 0 2px 2px -2px #fff,inset 0 0 2px 15px #47434c,inset 0 0 2px 22px #000; border-radius:5px; padding:10px; perspective:700px; }
@@ -47,6 +70,12 @@
       <h1>eas3r</h1>
       <p class="intro">trying to build stuffs as a retard</p>
     </header>
+    <section class="spotify" aria-label="Spotify listening activity">
+      <p class="spotify-label" id="spotify-label">spotify / now playing</p>
+      <p id="spotify-playing" aria-live="polite">loading music...</p>
+      <p id="spotify-top"></p>
+      <p><a id="spotify-link" href="https://open.spotify.com/">open Spotify ↗</a></p>
+    </section>
     <section class="projects" aria-label="Projects">
       <ul>
         <li class="project-featured">
@@ -54,27 +83,43 @@
           <p class="project-detail"> (cute)</p>
         </li>
         <li>
-          <a class="project-name" href="https://www.mailgigga.fun/">Mailgigga</a>
-          <p class="project-detail"> (wasted a month in this shi)</p>
-        </li>
-        <li>
-          <span class="project-name">Norki</span>
-          <p class="project-detail"> (lost interest, stopped dev)</p>
-        </li>
-        <li>
-          <a class="project-name" href="https://accnox.store/">Accnox</a>
-          <p class="project-detail"> (still building but kinda lost interest)</p>
+          <a class="project-name" href="https://accnox.store/">AccnoxGG</a>
+          <p class="project-detail"> (under development)</p>
         </li>
         <li>
           <a class="project-name" href="https://yourhut.buzz/">YourHut</a>
-          <p class="project-detail"> (this gonna take another decade)</p>
+          <p class="project-detail"> (will take another decade)</p>
         </li>
       </ul>
-      <p><a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">more projects</a></p>
-      <p>i hope i can finish one fking project</p>
+      <details class="graveyard">
+        <summary>project graveyard</summary>
+        <ul>
+          <li><a class="project-name" href="https://www.mailgigga.fun/">Mailgigga</a> (most useless shi I have ever made MCP killed it)</li>
+          <li><span class="project-name">Norki</span> (the motivation left before the launch)</li>
+        </ul>
+      </details>
+      <p><a class="more-projects" href="https://www.youtube.com/watch?v=xvFZjo5PgG0">more projects</a></p>
+      <p>hope i will finish one fking project</p>
+    </section>
+    <section class="activity" aria-label="Activity and stats">
+      <h2 class="activity-heading">a little more about me</h2>
+      <div class="activity-cards">
+        <div class="activity-card">
+          <span class="activity-label">github / recently shipped</span>
+          <p id="github-activity" aria-live="polite">loading recent activity...</p>
+        </div>
+        <div class="activity-card">
+          <span class="activity-label">currently building</span>
+          <p>AccnoxGG (send help)</p>
+        </div>
+        <div class="activity-card">
+          <span class="activity-label">current status</span>
+          <p>probably fixing something that worked yesterday</p>
+        </div>
+      </div>
+      <p class="visitor-count" id="visitor-count" aria-live="polite"></p>
     </section>
     <footer aria-label="Contact and social links">
-      <a href="https://github.com/EsraAsher">github</a>
       <a href="mailto:raygotbiz@gmail.com">email</a>
     </footer>
     <label class="uiverse-switch" aria-label="Decorative light switch">
@@ -82,5 +127,54 @@
       <span class="uiverse-button" aria-hidden="true"><span class="uiverse-light"></span><span class="uiverse-dots"></span><span class="uiverse-characters"></span><span class="uiverse-shine"></span><span class="uiverse-shadow"></span></span>
     </label>
   </main>
+  <script>
+    async function updateSpotify() {
+      const playing = document.getElementById('spotify-playing');
+      const top = document.getElementById('spotify-top');
+      try {
+        const response = await fetch('https://mini-oracle-vnc.tail3d7107.ts.net:8443/spotify');
+        if (!response.ok) throw new Error('unavailable');
+        const data = await response.json();
+        const track = data.playing || data.last_played;
+        document.getElementById('spotify-label').textContent = data.playing ? 'spotify / now playing' : 'spotify / last played';
+        playing.textContent = track ? `${track.title} — ${track.artist}` : 'not listening right now';
+        top.textContent = data.top_artist ? `top artist lately: ${data.top_artist.name}` : '';
+        const link = document.getElementById('spotify-link');
+        const url = track?.url || data.top_artist?.url;
+        link.href = url && url.startsWith('https://open.spotify.com/') ? url : 'https://open.spotify.com/';
+      } catch {
+        playing.textContent = 'spotify is taking a break';
+        top.textContent = '';
+      }
+    }
+    updateSpotify();
+    setInterval(updateSpotify, 60000);
+    (async () => {
+      const target = document.getElementById('visitor-count');
+      try {
+        let counted = false;
+        try { counted = sessionStorage.getItem('eas3r-visited') === '1'; } catch {}
+        const response = await fetch('https://mini-oracle-vnc.tail3d7107.ts.net:8443/visitors', { method: counted ? 'GET' : 'POST' });
+        if (!response.ok) throw new Error('unavailable');
+        const data = await response.json();
+        try { sessionStorage.setItem('eas3r-visited', '1'); } catch {}
+        target.textContent = `${data.visits.toLocaleString()} people somehow found this`;
+      } catch { target.textContent = ''; }
+    })();
+    (async () => {
+      const target = document.getElementById('github-activity');
+      try {
+        const response = await fetch('https://api.github.com/users/EsraAsher/events/public?per_page=30');
+        if (!response.ok) throw new Error('GitHub unavailable');
+        const events = await response.json();
+        const event = events.find(item => item.type === 'PushEvent' && item.repo && item.repo.name);
+        if (!event) { target.textContent = 'no recent public pushes'; return; }
+        const repository = event.repo.name.split('/').pop();
+        target.textContent = `recently pushed to ${repository}`;
+      } catch {
+        target.textContent = 'recent activity unavailable right now';
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+[Unit]
+Description=Eas3r portfolio Spotify API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/eas3r-portfolio
+ExecStart=/usr/bin/python3 /home/ubuntu/eas3r-portfolio/portfolio-api.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
