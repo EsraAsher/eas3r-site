@@ -64,10 +64,14 @@
     .switch-caption { margin:28px 0 0; text-align:center; font-size:12px; color:#777; }
     body { transition:background-color .4s ease, color .4s ease; }
     body.red-mode { background:#a80b20; color:#fff5ef; }
-    body.red-mode::before { content:""; position:fixed; inset:0; z-index:10; pointer-events:none; background:radial-gradient(circle at 50% 50%,rgba(255,211,155,.65),rgba(255,80,100,.12) 70%); opacity:0; animation:red-glow 1.4s ease-in-out 4; }
+    body.red-mode::before { content:""; position:fixed; inset:0; z-index:10; pointer-events:none; background:radial-gradient(circle at 50% 45%,rgba(255,235,130,.7),rgba(255,60,110,.3) 55%,transparent 85%); opacity:0; animation:red-glow 1.2s ease-in-out 6; }
     @keyframes red-glow { 0%,100% { opacity:0; } 50% { opacity:1; } }
-    .red-mode main { animation:chaos-colors 1.4s steps(1,end) 4; }
-    @keyframes chaos-colors { 0%,100% { color:#fff5ef; } 33% { color:#fff388; } 66% { color:#c8ffef; } }
+    .red-mode header, .red-mode .projects { animation:chaos-wobble 1.2s ease-in-out 6; transform-origin:center; }
+    @keyframes chaos-wobble { 0%,100% { transform:rotate(0); } 25% { transform:rotate(-1deg) translateX(-3px); } 75% { transform:rotate(1deg) translateX(3px); } }
+    .red-mode h1, .red-mode .project-name { animation:chaos-colors 1.2s steps(1,end) 6; }
+    @keyframes chaos-colors { 0%,100% { color:#fff5ef; } 33% { color:#fff06b; } 66% { color:#9dffe0; } }
+    .chaos-message { display:none; margin:16px 0 0; text-align:center; color:#fff06b; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .red-mode .chaos-message { display:block; }
     .red-mode .intro, .red-mode .graveyard, .red-mode .more-projects,
     .red-mode .activity-heading, .red-mode .activity-label, .red-mode .activity-muted,
     .red-mode .visitor-count, .red-mode .switch-caption { color:#ffd1c9; }
@@ -80,7 +84,7 @@
     .red-mode a:focus-visible, .red-mode .spotify a:focus-visible { outline-color:#fff5ef; }
     @media (prefers-reduced-motion: reduce) {
       body, .uiverse-button, .uiverse-shine, .uiverse-shadow { transition:none; }
-      body.red-mode::before, .red-mode main { animation:none; }
+      body.red-mode::before, .red-mode header, .red-mode .projects, .red-mode h1, .red-mode .project-name { animation:none; }
       .uiverse-switch input:checked + .uiverse-button .uiverse-light { animation:none; opacity:1; }
     }
     @keyframes uiverse-flicker { 0%,100%{opacity:1} 80%{opacity:.8} }
@@ -150,6 +154,7 @@
       <span class="uiverse-button" aria-hidden="true"><span class="uiverse-light"></span><span class="uiverse-dots"></span><span class="uiverse-characters"></span><span class="uiverse-shine"></span><span class="uiverse-shadow"></span></span>
     </label>
     <p class="switch-caption" id="switch-caption">turn me on ;)</p>
+    <p class="chaos-message">⚠ certified bad decision ⚠</p>
     <audio id="switch-audio" preload="none" src="flashing-lights.mp3"></audio>
   </main>
   <script>
@@ -157,7 +162,7 @@
     const switchAudio = document.getElementById('switch-audio');
     themeSwitch.addEventListener('change', () => {
       document.body.classList.toggle('red-mode', themeSwitch.checked);
-      document.getElementById('switch-caption').textContent = themeSwitch.checked ? 'oh. you actually did.' : 'turn me on ;)';
+      document.getElementById('switch-caption').textContent = themeSwitch.checked ? 'you asked for this.' : 'turn me on ;)';
       if (themeSwitch.checked) {
         switchAudio.currentTime = 0;
         switchAudio.play().catch(() => { if (themeSwitch.checked) document.getElementById('switch-caption').textContent = 'the lights are on. the music got shy.'; });
